@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oladow Egg Farm 🥚 — Order</title>
+  <style>
+    :root{
+      --green-700:#2e7d32;
+      --green-600:#43a047;
+      --green-200:#a5d6a7;
+      --bg:#f7fff7;
+      --text:#244d24;
+      --card-bg: #ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    header{
+      background:var(--green-700);
+      color:white;
+      padding:18px 16px;
+      text-align:center;
+      font-weight:600;
+      font-size:1.05rem;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      padding:10px;
+      background:linear-gradient(90deg,var(--green-200),#d0f0d0);
+    }
+    .navbtn{
+      background:var(--green-700);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .navbtn[aria-current="true"]{box-shadow:0 6px 18px rgba(46,125,50,.14)}
+
+    main{
+      max-width:1100px;
+      margin:28px auto;
+      padding:0 16px 48px;
+    }
+
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      background:linear-gradient(180deg,#fff 0%, #f4fff4 100%);
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(34,77,36,0.06);
+    }
+    .hero-left h1{margin:0;font-size:1.8rem;color:var(--green-700)}
+    .tagline{margin-top:6px;color:rgba(36,77,36,.8);font-style:italic}
+    .buttons{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .cta{background:var(--green-600);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+    .layout{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:20px;
+    }
+
+    /* product list */
+    .products{display:grid;gap:14px}
+    .card{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:12px;
+      border:1px solid rgba(34,77,36,0.06);
+      box-shadow:0 6px 18px rgba(0,0,0,0.02);
+    }
+    .thumb{width:140px;height:100px;border-radius:8px;object-fit:cover;flex-shrink:0; border:4px solid #fff; box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+    .meta{flex:1}
+    .meta h3{margin:0;font-size:1.05rem;color:var(--green-700)}
+    .meta p{margin:6px 0 0 0;color:rgba(36,77,36,.75);font-size:0.95rem}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .qty{width:80px;padding:8px;border-radius:8px;border:2px solid var(--green-200);font-weight:700;font-size:1rem}
+    .price{font-weight:800;color:var(--green-700);min-width:120px;text-align:right}
+
+    /* sidebar / cart */
+    .sidebar{
+      background:linear-gradient(180deg,#fff 0%, #f4fff4 100%);
+      border-radius:12px;
+      padding:16px;
+      border:1px solid rgba(34,77,36,0.06);
+      height:fit-content;
+      position:sticky;
+      top:20px;
+    }
+    .sidebar h3{margin:0 0 8px 0;color:var(--green-700)}
+    .summary{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(36,77,36,0.06)}
+    .summary-row{display:flex;justify-content:space-between;margin:8px 0;padding:6px 0;border-bottom:1px solid rgba(36,77,36,0.03)}
+    .small{font-size:0.9rem;color:rgba(36,77,36,.75);margin-top:6px}
+    .total{font-size:1.15rem;font-weight:900;color:var(--green-700);margin-top:8px}
+    .sendBtn{
+      margin-top:12px;
+      background:var(--green-700);
+      color:white;
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:800;
+      font-size:1rem;
+    }
+    .sendBtn:disabled{opacity:.5;cursor:not-allowed}
+
+    /* contact / address */
+    .contact{
+      margin-top:28px;
+      padding:16px;
+      border-radius:10px;
+      background:var(--card-bg);
+      border:1px solid rgba(34,77,36,0.04);
+    }
+    label{display:block;font-weight:700;margin-top:12px;color:var(--green-700)}
+    input[type=text], textarea{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:2px solid var(--green-200);
+      margin-top:8px;
+      font-size:0.95rem;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:30px;
+      padding:18px 6px;
+      background:linear-gradient(90deg,var(--green-200),#e6f7e6);
+      color:var(--text);
+      border-top:1px solid rgba(34,77,36,0.04);
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .layout{grid-template-columns:1fr}
+      .thumb{width:110px;height:82px}
+      .sidebar{position:relative;top:0}
+    }
+
+    /* small helpers */
+    .muted { color: rgba(36,77,36,.65); font-size:0.95rem; }
+    .item-line { font-weight:700; color:var(--green-700); }
+  </style>
+</head>
+<body>
+  <header>🥚 Farm Fresh: “Taste and see that the eggs are good!” – Psalm 34:8</header>
+
+  <div class="topbar" role="navigation">
+    <button class="navbtn" onclick="show('home')" aria-current="true">Home</button>
+    <button class="navbtn" onclick="show('products')">Products</button>
+    <button class="navbtn" onclick="show('contact')">Contact</button>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <h1>Oladow Egg Farm</h1>
+        <div class="tagline">Premium crates · Farm to table · Fresh daily</div>
+        <div class="buttons">
+          <button class="cta" onclick="document.querySelector('#productList').scrollIntoView({behavior:'smooth'})">View Products 🥚</button>
+          <button class="cta" onclick="document.querySelector('#address').scrollIntoView({behavior:'smooth'})">Delivery Address ✉️</button>
+        </div>
+      </div>
+      <div class="hero-right" style="min-width:180px">
+        <img src="big.png"
+             alt="Farm fresh eggs"
+             style="width:220px;height:130px;border-radius:10px;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,0.08)">
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- left: products -->
+      <div>
+        <h2 style="color:var(--green-700);margin:10px 0 8px 0">Products</h2>
+        <div class="products" id="productList">
+          <!-- product cards inserted by JS -->
+        </div>
+
+        <div class="contact" id="contactSection">
+          <h3 style="color:var(--green-700);margin:0">📬 Delivery Address</h3>
+          <p class="small">Add delivery address so your order arrives right where you want it.</p>
+          <form id="addressForm" onsubmit="event.preventDefault(); focusCheckout()">
+            <label for="address">Delivery Address</label>
+            <textarea id="address" rows="3" placeholder="Street, Landmark, City (e.g. 12 Oladipo St, Near Market, Ibadan)" required></textarea>
+            <div style="margin-top:10px">
+              <button type="submit" class="sendBtn">Save Address</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- right: cart sidebar -->
+      <aside class="sidebar" aria-label="Order summary">
+        <h3>🧾 Order Summary</h3>
+        <div id="summaryList">
+          <div class="small">No items yet — add quantities to cart.</div>
+        </div>
+
+        <div class="summary" style="border:none;padding-top:10px">
+          <div style="font-weight:700">Subtotal</div>
+          <div id="subtotal" style="font-weight:900">₦0</div>
+        </div>
+
+        <div class="total">Grand Total: <span id="grandTotal">₦0</span></div>
+
+        <div style="margin-top:10px;font-size:0.85rem;color:rgba(36,77,36,.75)">
+          Orders will be sent to WhatsApp:
+        </div>
+        <div style="font-weight:800;color:var(--green-700);margin-top:6px" id="waDisplay">+2348032135864</div>
+
+        <button id="sendWhatsApp" class="sendBtn" onclick="sendWhatsApp()" disabled>Send Order via WhatsApp</button>
+
+        <div style="font-size:0.85rem;color:rgba(36,77,36,.7);margin-top:8px">
+          Or press <strong>Preview</strong> to see the full message before sending.
+        </div>
+        <button style="margin-top:8px;background:#e0f2e9;color:var(--green-700);border:none;padding:8px;border-radius:8px;cursor:pointer;font-weight:700" onclick="previewOrder()">Preview</button>
+
+        <div style="margin-top:12px;font-size:0.9rem;color:rgba(36,77,36,.7);">
+          
+        </div>
+      </aside>
+    </div>
+
+  </main>
+  
+<footer>  
+  &copy; 2025 Oladow Egg Farm · 
+  <a href="mailto:folakeolatunbosun5@gmail.com" style="color:var(--green-700);font-weight:800;text-decoration:none">
+    Email Us
+  </a>  
+  <div style="margin-top:8px;font-size:0.9rem;color:rgba(36,77,36,.6)">
+    Developed by <a href="https://flexi-spec.github.io/Portfolio-/" target="_blank" style="color:var(--green-700);font-weight:800;text-decoration:none">Flexi Dev Studio</a> 💚
+  </div>  
+</footer>
+
+  <script>
+    /******************************
+     * Configuration (finalized)
+     ******************************/
+    // WhatsApp Option B (api.whatsapp.com)
+    const WHATSAPP_NUMBER_RAW = "08032135864"; // user-provided local number
+    // Convert to international Nigeria format (2348032135864)
+    const WHATSAPP_NUMBER = (function(n){
+      const digits = String(n).replace(/\D/g,'');
+      if(digits.length === 11 && digits.startsWith('0')) return '234' + digits.slice(1);
+      if(digits.length === 13 && digits.startsWith('234')) return digits;
+      return digits;
+    })(WHATSAPP_NUMBER_RAW);
+
+    // show formatted display
+    document.addEventListener('DOMContentLoaded', ()=> {
+      const disp = document.getElementById('waDisplay');
+      disp.innerText = WHATSAPP_NUMBER.startsWith('234') ? '+' + WHATSAPP_NUMBER : WHATSAPP_NUMBER;
+    });
+
+    // Products: Big, Medium, Small (local images exact names)
+    const products = [
+      { id: "big", name: "Big Crate (30pcs)", price: 6000, img: "big.png", desc: "Large fresh eggs, farm-packed" },
+      { id: "medium", name: "Medium Crate (30pcs)", price: 5800, img: "medium.png", desc: "Regular size, premium quality" },
+      { id: "small", name: "Small Crate (30pcs)", price: 5400, img: "small.png", desc: "Small size eggs, great value" }
+    ];
+
+    // render product cards
+    const productList = document.getElementById('productList');
+    products.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img class="thumb" src="${p.img}" alt="${p.name}">
+        <div class="meta">
+          <h3>${p.name}</h3>
+          <p class="muted">${p.desc}</p>
+          <div class="controls">
+            <input class="qty" type="number" min="0" step="1" value="0" data-id="${p.id}" aria-label="Quantity for ${p.name}">
+            <div style="flex:1"></div>
+            <div class="price">₦${p.price.toLocaleString()}</div>
+          </div>
+        </div>
+      `;
+      productList.appendChild(card);
+    });
+
+    // listen for qty changes
+    productList.addEventListener('input', e=>{
+      if(e.target.matches('.qty')) updateSummary();
+    });
+
+    // address form save (just prevents empty and focuses on summary)
+    function focusCheckout(){
+      const addr = document.getElementById('address').value.trim();
+      if(!addr) return alert('Please enter your delivery address before saving.');
+      document.getElementById('sendWhatsApp').focus();
+      updateSummary(); // keep UI updated
+      alert('Address saved. You can preview or send your order via WhatsApp.');
+    }
+
+    // gather current cart
+    function getCart(){
+      const inputs = document.querySelectorAll('.qty');
+      const cart = {};
+      inputs.forEach(inp=>{
+        const q = parseInt(inp.value, 10) || 0;
+        if(q > 0){
+          const p = products.find(x => x.id === inp.dataset.id);
+          cart[p.id] = {...p, qty: q};
+        }
+      });
+      return cart;
+    }
+
+    // update summary UI
+    function updateSummary(){
+      const cart = getCart();
+      const summary = document.getElementById('summaryList');
+      summary.innerHTML = "";
+      let subtotal = 0;
+      if(Object.keys(cart).length === 0){
+        summary.innerHTML = '<div class="small">No items yet — add quantities to cart.</div>';
+        document.getElementById('sendWhatsApp').disabled = true;
+      } else {
+        for(const key in cart){
+          const it = cart[key];
+          const row = document.createElement('div');
+          row.className = 'summary-row';
+          // left: name + qty + price per crate (description)
+          const left = document.createElement('div');
+          left.style.maxWidth = '65%';
+          left.innerHTML = `<div class="item-line">${it.name} <span style="font-weight:600">x ${it.qty}</span></div>
+                            <div style="font-size:0.9rem;color:rgba(36,77,36,.7)">₦${it.price.toLocaleString()} per crate</div>`;
+          // right: subtotal per item
+          const right = document.createElement('div');
+          const itemTotal = it.qty * it.price;
+          right.innerHTML = `<div style="font-weight:800;color:var(--green-700)">₦${itemTotal.toLocaleString()}</div>`;
+          row.appendChild(left);
+          row.appendChild(right);
+          summary.appendChild(row);
+          subtotal += itemTotal;
+        }
+        document.getElementById('sendWhatsApp').disabled = false;
+      }
+      document.getElementById('subtotal').innerText = '₦' + subtotal.toLocaleString();
+      document.getElementById('grandTotal').innerText = '₦' + subtotal.toLocaleString();
+    }
+
+    // preview order (alert box with details)
+    function previewOrder(){
+      const cart = getCart();
+      if(Object.keys(cart).length === 0) return alert('Cart empty — add quantities first.');
+      const addr = document.getElementById('address').value.trim();
+      if(!addr) return alert('Please enter your delivery address before previewing.');
+
+      let msg = 'Oladow Egg Farm — Order\n\n';
+      let total = 0;
+      for(const k in cart){
+        const it = cart[k];
+        const itemTotal = it.qty * it.price;
+        msg += `- ${it.name} x ${it.qty} = ₦${itemTotal.toLocaleString()} (₦${it.price.toLocaleString()} each)\n`;
+        total += itemTotal;
+      }
+      msg += `\nGrand Total: ₦${total.toLocaleString()}\n\nDelivery address:\n${addr}\n\nThanks!`;
+      // show in dialog for quick copy
+      // larger message: use confirm? We'll show in a modal-like alert for simplicity
+      alert(msg);
+    }
+
+    // build WhatsApp message and open via Option B (api.whatsapp.com)
+    function sendWhatsApp(){
+      const cart = getCart();
+      if(Object.keys(cart).length === 0) return alert('Please add items to your order first.');
+      const addr = document.getElementById('address').value.trim();
+      if(!addr) return alert('Please enter your delivery address before sending.');
+
+      let lines = [];
+      let total = 0;
+      lines.push('Oladow Egg Farm — Order');
+      lines.push('');
+      for(const k in cart){
+        const it = cart[k];
+        const itemTotal = it.qty * it.price;
+        lines.push(`- ${it.name} x ${it.qty} = ₦${itemTotal.toLocaleString()} (₦${it.price.toLocaleString()} each)`);
+        total += itemTotal;
+      }
+      lines.push('');
+      lines.push(`Grand Total: ₦${total.toLocaleString()}`);
+      lines.push('');
+      lines.push('Delivery address:');
+      lines.push(addr);
+      lines.push('');
+      lines.push('Please confirm total and delivery time. Thank you.');
+
+      const text = encodeURIComponent(lines.join('\n'));
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${text}`;
+
+      // open in new tab
+      window.open(url, '_blank');
+    }
+
+    // simple navigation (keeps behaviour like previous)
+    function show(id){
+      // basic: home and products are always visible; keep hero shown/hide
+      document.getElementById('home').style.display = id==='home' ? 'flex' : 'none';
+      // highlight nav
+      document.querySelectorAll('.navbtn').forEach(btn=>btn.setAttribute('aria-current','false'));
+      const maps = {home:0, products:1, contact:2};
+      document.querySelectorAll('.navbtn')[maps[id] || 0].setAttribute('aria-current','true');
+      // ensure summary updated
+      updateSummary();
+    }
+
+    // initial render/update
+    updateSummary();
+
+    // expose a helper to change WA number quickly in dev console if needed
+    window.setWhatsAppNumber = function(num){
+      const n = String(num).replace(/\D/g,'');
+      document.getElementById('waDisplay').innerText = n.startsWith('234') ? '+'+n : n;
+    };
+  </script>
+</body>
+</html>
